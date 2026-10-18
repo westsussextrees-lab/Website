@@ -245,3 +245,5 @@ footer::before{background-position:25% 85%}
 .about .down a{color:var(--icon);text-decoration:none}
 .about .down a:hover{text-decoration:underline}
 @media (min-width:820px){.tri.two{grid-template-columns:repeat(2,1fr)}}
+.wfig{margin:22px 0;max-width:68ch}
+.wfig img{display:block;width:100%;height:auto;border-radius:12px;border:1.5px solid var(--line)}
