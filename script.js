@@ -65,3 +65,17 @@ document.querySelectorAll('.ba').forEach(function(ba){
   var m=new Date().getMonth()+1;
   t.querySelectorAll('tr').forEach(function(r){var c=r.children[m];if(c)c.classList.add('now')});
 })();
+
+/* hero photo bubbles: each bubble cycles through its own photos on its own timing */
+(function(){
+  var bubs=document.querySelectorAll('.bub[data-interval]');
+  if(!bubs.length||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  bubs.forEach(function(b){
+    var ph=b.querySelectorAll('.ph');if(ph.length<2)return;
+    var i=0,gap=parseInt(b.getAttribute('data-interval'),10)||5000,wait=parseInt(b.getAttribute('data-delay'),10)||0;
+    setTimeout(function(){setInterval(function(){
+      if(document.hidden)return;
+      ph[i].classList.remove('on');i=(i+1)%ph.length;ph[i].classList.add('on');
+    },gap)},wait);
+  });
+})();
